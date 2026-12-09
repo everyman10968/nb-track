@@ -1,7 +1,8 @@
+import { CircleCheck, Download, FileChartColumn, PackageOpen, Printer, TriangleAlert, Wrench } from 'lucide-react';
 import { requireStaff } from '@/lib/auth';
 import { CONDITION, fmtDate, fmtDateTime, loanStatus, deviceLabel } from '@/lib/format';
 import { REPORT_STATUS, fetchLoans, parseFilters, summarize, usesDateRange } from '@/lib/reports';
-import { Badge } from '@/components/ui';
+import { Badge, EmptyState, PageHeader } from '@/components/ui';
 import { PrintButton } from '@/components/buttons';
 
 export const dynamic = 'force-dynamic';
@@ -29,16 +30,17 @@ export default async function ReportsPage({ searchParams }) {
 
   return (
     <>
-      <div className="no-print flex flex-wrap items-center gap-2">
-        <h1 className="text-xl font-bold">รายงานการยืม-คืน</h1>
-        <div className="ml-auto flex gap-2">
-          <PrintButton>พิมพ์</PrintButton>
-          <a href={`/admin/reports/export?${query}`} className="btn btn-success">ส่งออก Excel (CSV)</a>
-        </div>
-      </div>
+      <PageHeader title="รายงานการยืม-คืน" sub="กรองข้อมูล พิมพ์ หรือส่งออกเป็นไฟล์ Excel">
+        <PrintButton>
+          <Printer className="h-4 w-4" /> พิมพ์
+        </PrintButton>
+        <a href={`/admin/reports/export?${query}`} className="btn btn-success">
+          <Download className="h-4 w-4" /> ส่งออก Excel
+        </a>
+      </PageHeader>
 
       {/* ตัวกรอง */}
-      <form className="no-print card grid gap-3 sm:grid-cols-6">
+      <form className="no-print card grid gap-3 p-4 sm:grid-cols-3 lg:grid-cols-6">
         <div>
           <label className="label">ตั้งแต่วันที่</label>
           <input type="date" name="from" defaultValue={f.from} className="input" />
@@ -74,10 +76,12 @@ export default async function ReportsPage({ searchParams }) {
           </select>
         </div>
         <div className="flex items-end">
-          <button className="btn btn-primary w-full">แสดงรายงาน</button>
+          <button className="btn btn-primary h-11 w-full">แสดงรายงาน</button>
         </div>
         {!usesDateRange(f) && (
-          <p className="text-xs text-amber-700 sm:col-span-6">สถานะ &quot;{REPORT_STATUS[f.status]}&quot; แสดงรายการค้างทั้งหมด ไม่จำกัดช่วงวันที่</p>
+          <p className="text-xs text-amber-700 sm:col-span-3 lg:col-span-6">
+            สถานะ &quot;{REPORT_STATUS[f.status]}&quot; แสดงรายการค้างทั้งหมด ไม่จำกัดช่วงวันที่
+          </p>
         )}
       </form>
 
@@ -93,21 +97,21 @@ export default async function ReportsPage({ searchParams }) {
       </div>
 
       {/* สรุป */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-        <Stat label="ยืมทั้งหมด" value={s.total} />
-        <Stat label="คืนแล้ว" value={s.returned} cls="text-green-600" />
-        <Stat label="ยังไม่คืน" value={s.open} cls="text-amber-600" />
-        <Stat label="เกินกำหนด" value={s.overdue} cls="text-red-600" />
-        <Stat label="คืนแบบชำรุด" value={s.damaged} cls="text-slate-500" />
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        <Stat label="ยืมทั้งหมด" value={s.total} Icon={FileChartColumn} tone="bg-brand-50 text-brand-600" />
+        <Stat label="คืนแล้ว" value={s.returned} Icon={CircleCheck} tone="bg-emerald-100 text-emerald-600" />
+        <Stat label="ยังไม่คืน" value={s.open} Icon={PackageOpen} tone="bg-amber-100 text-amber-600" />
+        <Stat label="เกินกำหนด" value={s.overdue} Icon={TriangleAlert} tone="bg-rose-100 text-rose-600" />
+        <Stat label="คืนแบบชำรุด" value={s.damaged} Icon={Wrench} tone="bg-violet-100 text-violet-600" />
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <TopList title="จำนวนครั้งตามแผนก" rows={s.byDept} />
         <TopList title="จำนวนครั้งตามเครื่อง" rows={s.byDevice} />
       </div>
 
       {/* รายละเอียด */}
-      <div className="card overflow-x-auto p-0">
+      <div className="card overflow-x-auto p-0 print:overflow-visible">
         <table className="tbl text-xs sm:text-sm">
           <thead>
             <tr>
@@ -127,16 +131,13 @@ export default async function ReportsPage({ searchParams }) {
           <tbody>
             {loans.map((l, i) => (
               <tr key={l.id}>
-                <td>{i + 1}</td>
+                <td className="text-slate-400">{i + 1}</td>
                 <td className="whitespace-nowrap">{fmtDateTime(l.borrowed_at)}</td>
                 <td>
-                  <div className="font-semibold">{l.nb_devices?.asset_code}</div>
+                  <div className="font-semibold text-slate-900">{l.nb_devices?.asset_code}</div>
                   <div className="text-xs text-slate-500">{deviceLabel(l.nb_devices)}</div>
                 </td>
-                <td>
-                  {l.borrower_name}
-                  {l.borrower_code && <div className="text-xs text-slate-500">{l.borrower_code}</div>}
-                </td>
+                <td>{l.borrower_name}</td>
                 <td>{l.department}</td>
                 <td>{l.phone}</td>
                 <td className="whitespace-nowrap">{fmtDateTime(l.due_at)}</td>
@@ -151,7 +152,9 @@ export default async function ReportsPage({ searchParams }) {
             ))}
             {loans.length === 0 && (
               <tr>
-                <td colSpan={11} className="py-8 text-center text-slate-500">ไม่มีข้อมูลตามเงื่อนไข</td>
+                <td colSpan={11}>
+                  <EmptyState icon={FileChartColumn}>ไม่มีข้อมูลตามเงื่อนไข</EmptyState>
+                </td>
               </tr>
             )}
           </tbody>
@@ -161,11 +164,16 @@ export default async function ReportsPage({ searchParams }) {
   );
 }
 
-function Stat({ label, value, cls = 'text-slate-800' }) {
+function Stat({ label, value, Icon, tone }) {
   return (
-    <div className="card">
-      <div className="text-sm text-slate-500">{label}</div>
-      <div className={`text-2xl font-bold ${cls}`}>{value}</div>
+    <div className="card flex items-center gap-4 p-4">
+      <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${tone}`}>
+        <Icon className="h-5 w-5" />
+      </span>
+      <div>
+        <div className="text-2xl leading-none font-bold text-slate-900">{value}</div>
+        <div className="mt-1 text-xs text-slate-500">{label}</div>
+      </div>
     </div>
   );
 }
@@ -174,17 +182,17 @@ function TopList({ title, rows }) {
   const max = rows[0]?.[1] || 1;
   return (
     <div className="card">
-      <h3 className="mb-2 font-semibold">{title}</h3>
+      <h3 className="mb-3 font-bold text-slate-900">{title}</h3>
       {rows.length === 0 && <p className="text-sm text-slate-500">-</p>}
-      <div className="space-y-1.5">
+      <div className="space-y-2.5">
         {rows.slice(0, 10).map(([name, n]) => (
           <div key={name} className="text-sm">
             <div className="flex justify-between">
-              <span>{name}</span>
-              <span className="font-semibold">{n}</span>
+              <span className="text-slate-700">{name}</span>
+              <span className="font-bold text-slate-900">{n}</span>
             </div>
-            <div className="h-1.5 rounded bg-slate-100">
-              <div className="h-1.5 rounded bg-blue-500" style={{ width: `${(n / max) * 100}%` }} />
+            <div className="mt-1 h-2 rounded-full bg-slate-100">
+              <div className="h-2 rounded-full bg-gradient-to-r from-brand-500 to-cyan-400" style={{ width: `${(n / max) * 100}%` }} />
             </div>
           </div>
         ))}

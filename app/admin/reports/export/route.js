@@ -19,7 +19,7 @@ export async function GET(request) {
   const loans = await fetchLoans(supabase, f);
 
   const header = [
-    'ลำดับ', 'ยืมเมื่อ', 'เลขครุภัณฑ์', 'เครื่อง', 'ผู้ยืม', 'รหัสพนักงาน', 'แผนก', 'เบอร์โทร',
+    'ลำดับ', 'ยืมเมื่อ', 'เลขครุภัณฑ์', 'เครื่อง', 'ผู้ยืม', 'แผนก', 'เบอร์โทร',
     'ใช้ทำ', 'กำหนดคืน', 'คืนเมื่อ', 'ผู้รับคืน', 'สภาพตอนคืน', 'หมายเหตุ', 'สถานะ',
   ];
   const rows = loans.map((l, i) => [
@@ -28,7 +28,6 @@ export async function GET(request) {
     l.nb_devices?.asset_code,
     deviceLabel(l.nb_devices),
     l.borrower_name,
-    l.borrower_code,
     l.department,
     l.phone,
     l.purpose,

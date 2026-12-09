@@ -16,7 +16,6 @@ function text(formData, key, max) {
 export async function borrowDevice(formData) {
   const token = text(formData, 'token', 64);
   const name = text(formData, 'borrower_name', 100);
-  const code = text(formData, 'borrower_code', 30);
   const department = text(formData, 'department', 100);
   const phone = text(formData, 'phone', 20).replace(/[^\d]/g, '');
   const purpose = text(formData, 'purpose', 300);
@@ -24,8 +23,8 @@ export async function borrowDevice(formData) {
 
   if (!TOKEN_RE.test(token)) return { error: 'QR Code ไม่ถูกต้อง' };
   if (name.length < 2) return { error: 'กรุณากรอกชื่อ-สกุล' };
-  if (!department) return { error: 'กรุณาเลือกหรือกรอกแผนก' };
   if (phone.length < 9 || phone.length > 10) return { error: 'เบอร์โทรไม่ถูกต้อง (9-10 หลัก)' };
+  if (!department) return { error: 'กรุณาเลือกหรือกรอกแผนก' };
   if (!/^\d{4}-\d{2}-\d{2}$/.test(due) || due < bangkokDate(0)) return { error: 'กรุณาเลือกวันกำหนดคืนตั้งแต่วันนี้เป็นต้นไป' };
   if (due > bangkokDate(90)) return { error: 'กำหนดคืนต้องไม่เกิน 90 วัน' };
   if (formData.get('consent') !== 'on') return { error: 'กรุณายินยอมให้เก็บข้อมูลเพื่อการยืม-คืน' };
@@ -34,7 +33,7 @@ export async function borrowDevice(formData) {
   const { error } = await admin.rpc('nb_borrow', {
     p_token: token,
     p_name: name,
-    p_code: code,
+    p_code: '',
     p_department: department,
     p_phone: phone,
     p_purpose: purpose,

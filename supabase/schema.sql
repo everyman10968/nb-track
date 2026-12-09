@@ -211,3 +211,10 @@ on conflict (name) do nothing;
 -- ตั้งตัวเองเป็น admin (แก้อีเมลแล้วรันบรรทัดนี้แยก หลังสร้างบัญชีแล้ว)
 -- update public.nb_staff set role = 'admin', fullname = 'ชื่อของคุณ'
 -- where id = (select id from auth.users where email = 'you@example.com');
+
+-- ---------- รูปอุปกรณ์ (เหมือนไฟล์ 002_device_images.sql) ----------
+alter table public.nb_devices add column if not exists image_url text;
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('nb-devices', 'nb-devices', true, 5242880, array['image/jpeg', 'image/png', 'image/webp'])
+on conflict (id) do update
+  set public = true, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;

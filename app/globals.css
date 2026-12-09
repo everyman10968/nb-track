@@ -1,41 +1,80 @@
 @import "tailwindcss";
 
+@theme {
+  --color-brand-50: #eff8ff;
+  --color-brand-100: #dbeefe;
+  --color-brand-500: #2f8cf0;
+  --color-brand-600: #1a6fdc;
+  --color-brand-700: #1659b4;
+}
+
+@layer base {
+  body {
+    background:
+      radial-gradient(1200px 500px at 100% -10%, #e0f2fe 0%, transparent 60%),
+      radial-gradient(900px 400px at -10% 0%, #eef2ff 0%, transparent 55%),
+      #f8fafc;
+    background-attachment: fixed;
+  }
+}
+
 @layer components {
   .card {
-    @apply rounded-xl border border-slate-200 bg-white p-4 shadow-sm;
+    @apply rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)];
   }
   .btn {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold whitespace-nowrap transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
   }
   .btn-primary {
-    @apply bg-blue-600 text-white hover:bg-blue-700;
+    @apply bg-gradient-to-b from-brand-500 to-brand-600 text-white shadow-sm shadow-brand-600/30 hover:from-brand-600 hover:to-brand-700;
   }
   .btn-success {
-    @apply bg-green-600 text-white hover:bg-green-700;
+    @apply bg-gradient-to-b from-emerald-500 to-emerald-600 text-white shadow-sm shadow-emerald-600/30 hover:from-emerald-600 hover:to-emerald-700;
   }
   .btn-danger {
-    @apply bg-red-600 text-white hover:bg-red-700;
+    @apply bg-rose-600 text-white hover:bg-rose-700;
   }
   .btn-light {
-    @apply border border-slate-300 bg-white text-slate-700 hover:bg-slate-50;
+    @apply border border-slate-200 bg-white text-slate-700 shadow-sm hover:border-slate-300 hover:bg-slate-50;
+  }
+  .btn-ghost {
+    @apply text-slate-600 hover:bg-slate-100;
   }
   .btn-sm {
-    @apply px-2.5 py-1 text-xs;
+    @apply h-8 rounded-lg px-3 text-xs;
+  }
+  .btn-lg {
+    @apply h-12 text-base;
   }
   .input {
-    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none;
+    @apply h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-base text-slate-800 shadow-sm transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-100 focus:outline-none;
+  }
+  textarea.input {
+    @apply h-auto py-2.5;
   }
   .label {
-    @apply mb-1 block text-sm font-medium text-slate-700;
+    @apply mb-1.5 block text-sm font-semibold text-slate-700;
+  }
+  .page-title {
+    @apply text-2xl font-bold tracking-tight text-slate-900;
+  }
+  .page-sub {
+    @apply text-sm text-slate-500;
   }
   .tbl {
     @apply w-full text-sm;
   }
   .tbl th {
-    @apply bg-slate-100 px-3 py-2 text-left font-semibold whitespace-nowrap text-slate-600;
+    @apply border-b border-slate-200 bg-slate-50/80 px-4 py-3 text-left text-xs font-semibold tracking-wide whitespace-nowrap text-slate-500 uppercase;
   }
   .tbl td {
-    @apply border-t border-slate-100 px-3 py-2 align-top;
+    @apply border-b border-slate-100 px-4 py-3 align-middle;
+  }
+  .tbl tbody tr:hover td {
+    @apply bg-slate-50/60;
+  }
+  .skeleton {
+    @apply animate-pulse rounded-xl bg-slate-200/70;
   }
 }
 
