@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Building2, FileChartColumn, LayoutDashboard, Laptop, QrCode } from 'lucide-react';
+import { Building2, FileChartColumn, LayoutDashboard, Laptop, QrCode, Users } from 'lucide-react';
 
 const ITEMS = [
   { href: '/admin', label: 'หน้าหลัก', Icon: LayoutDashboard },
@@ -10,6 +10,7 @@ const ITEMS = [
   { href: '/admin/settings/devices', label: 'อุปกรณ์', Icon: Laptop, admin: true },
   { href: '/admin/settings/departments', label: 'แผนก', Icon: Building2, admin: true },
   { href: '/admin/settings/qr', label: 'พิมพ์ QR', Icon: QrCode, admin: true },
+  { href: '/admin/settings/staff', label: 'เจ้าหน้าที่', Icon: Users, admin: true },
 ];
 
 export default function NavLinks({ isAdmin }) {

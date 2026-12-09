@@ -15,6 +15,7 @@
 | `/admin/settings/devices` | ผู้ดูแล | เพิ่ม/แก้ไข/ลบอุปกรณ์ ดูประวัติ |
 | `/admin/settings/departments` | ผู้ดูแล | เพิ่ม/แก้ไข/ลบแผนก |
 | `/admin/settings/qr` | ผู้ดูแล | พิมพ์สติกเกอร์ QR |
+| `/admin/settings/staff` | ผู้ดูแล | เพิ่มเจ้าหน้าที่ เปลี่ยนสิทธิ์ ตั้งรหัสผ่านใหม่ ปิดใช้งาน/ลบบัญชี |
 
 ตารางในฐานข้อมูล: `nb_staff`, `nb_departments`, `nb_devices`, `nb_loans` (ดู [supabase/schema.sql](supabase/schema.sql))
 
